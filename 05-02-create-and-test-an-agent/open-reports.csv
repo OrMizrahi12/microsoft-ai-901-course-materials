@@ -1,0 +1,313 @@
+report_id,flight,bag_type,description,tag,days_open,message_language,status
+R-1001,417,suitcase,navy hard-shell suitcase with a yellow ribbon on the handle,JA 4829,3,English,searching
+R-1002,451,suitcase,suitcase that holds insulin,JA 7352,1,Spanish,searching
+R-1003,417,golf bag,golf bag,JA 2340,2,English,searching
+R-1004,274,backpack,navy backpack,JA 8700,3,English,searching
+R-1005,212,suitcase,purple hard-shell suitcase,JA 8098,2,English,searching
+R-1006,274,suitcase,purple soft suitcase,JA 7932,4,English,searching
+R-1007,690,suitcase,green soft suitcase,JA 3615,3,English,searching
+R-1008,417,suitcase,purple hard-shell suitcase,JA 3042,4,English,searching
+R-1009,417,duffel bag,brown duffel bag,JA 7110,5,English,searching
+R-1010,509,backpack,blue backpack,JA 1530,1,English,searching
+R-1011,274,suitcase,silver soft suitcase,JA 2908,0,English,searching
+R-1012,388,duffel bag,navy duffel bag,JA 5387,1,English,searching
+R-1013,509,duffel bag,purple duffel bag,JA 3810,1,French,searching
+R-1014,274,suitcase,grey hard-shell suitcase,JA 2155,4,English,searching
+R-1015,451,suitcase,silver hard-shell suitcase,JA 9169,2,English,searching
+R-1016,133,suitcase,purple hard-shell suitcase,JA 2698,3,English,searching
+R-1017,417,suitcase,silver hard-shell suitcase,JA 6349,0,English,searching
+R-1018,133,suitcase,green hard-shell suitcase,JA 4416,2,Spanish,searching
+R-1019,690,suitcase,red hard-shell suitcase,JA 9795,5,English,searching
+R-1020,212,suitcase,red hard-shell suitcase,JA 7180,3,English,searching
+R-1021,388,backpack,navy backpack,JA 2860,0,English,searching
+R-1022,509,backpack,red backpack,JA 7445,1,English,searching
+R-1023,388,suitcase,green hard-shell suitcase,JA 9042,4,English,searching
+R-1024,690,suitcase,silver hard-shell suitcase,JA 1107,3,Spanish,searching
+R-1025,451,duffel bag,grey duffel bag,JA 3672,3,English,searching
+R-1026,690,suitcase,grey hard-shell suitcase,JA 6122,1,English,"found, delivery booked"
+R-1027,417,suitcase,green hard-shell suitcase,JA 2820,0,English,searching
+R-1028,212,suitcase,green soft suitcase,JA 9558,3,English,searching
+R-1029,212,backpack,green backpack,JA 4845,3,Spanish,searching
+R-1030,451,backpack,blue backpack,JA 4015,1,Spanish,searching
+R-1031,417,duffel bag,purple duffel bag,JA 3835,2,Spanish,searching
+R-1032,212,suitcase,black hard-shell suitcase,JA 4446,4,English,searching
+R-1033,509,suitcase,navy hard-shell suitcase,JA 8909,5,English,searching
+R-1034,417,suitcase,silver hard-shell suitcase,JA 2143,0,Spanish,searching
+R-1035,388,suitcase,brown soft suitcase,JA 3588,0,English,searching
+R-1036,509,suitcase,silver hard-shell suitcase,JA 3292,1,English,searching
+R-1037,274,duffel bag,purple duffel bag,JA 9256,5,English,searching
+R-1038,274,suitcase,purple soft suitcase,JA 1597,4,English,searching
+R-1039,451,suitcase,grey hard-shell suitcase,JA 2582,4,English,searching
+R-1040,417,suitcase,silver hard-shell suitcase,JA 8023,0,English,searching
+R-1041,451,suitcase,black hard-shell suitcase,JA 5874,3,English,searching
+R-1042,690,suitcase,navy hard-shell suitcase,JA 5863,2,English,"found, delivery booked"
+R-1043,690,suitcase,green hard-shell suitcase,JA 3516,1,English,"found, delivery booked"
+R-1044,388,suitcase,red hard-shell suitcase,JA 6248,2,English,searching
+R-1045,274,suitcase,green hard-shell suitcase,JA 8018,5,English,searching
+R-1046,133,duffel bag,silver duffel bag,JA 5636,4,French,searching
+R-1047,274,suitcase,brown hard-shell suitcase,JA 9774,4,English,searching
+R-1048,133,duffel bag,green duffel bag,JA 8433,4,English,searching
+R-1049,451,duffel bag,brown duffel bag,JA 5609,0,French,"found, delivery booked"
+R-1050,133,duffel bag,red duffel bag,JA 5206,1,English,searching
+R-1051,133,suitcase,brown hard-shell suitcase,JA 5285,3,French,searching
+R-1052,417,backpack,red backpack,JA 9870,2,English,searching
+R-1053,417,suitcase,grey hard-shell suitcase,JA 3924,1,English,"found, delivery booked"
+R-1054,133,suitcase,green hard-shell suitcase,JA 2551,1,French,searching
+R-1055,212,suitcase,green soft suitcase,JA 3033,1,English,searching
+R-1056,388,suitcase,navy hard-shell suitcase,JA 5935,2,English,searching
+R-1057,388,suitcase,grey hard-shell suitcase,JA 8772,3,English,searching
+R-1058,212,duffel bag,brown duffel bag,JA 7828,1,English,searching
+R-1059,388,suitcase,silver hard-shell suitcase,JA 6032,4,Spanish,searching
+R-1060,212,suitcase,brown hard-shell suitcase,JA 1056,5,English,searching
+R-1061,451,backpack,black backpack,JA 9212,4,English,searching
+R-1062,212,suitcase,black hard-shell suitcase,JA 3917,2,English,searching
+R-1063,212,suitcase,grey soft suitcase,JA 5037,2,English,searching
+R-1064,133,suitcase,red soft suitcase,JA 8848,1,English,searching
+R-1065,212,suitcase,grey hard-shell suitcase,JA 5588,1,English,searching
+R-1066,417,suitcase,green hard-shell suitcase,JA 5799,3,English,searching
+R-1067,417,suitcase,black hard-shell suitcase,JA 3613,0,English,searching
+R-1068,388,suitcase,blue soft suitcase,JA 9771,5,Spanish,"found, delivery booked"
+R-1069,690,duffel bag,green duffel bag,JA 7008,0,English,"found, delivery booked"
+R-1070,509,suitcase,black hard-shell suitcase,JA 8718,4,English,searching
+R-1071,509,suitcase,red hard-shell suitcase,JA 7972,3,Spanish,searching
+R-1072,133,duffel bag,grey duffel bag,JA 3085,4,English,searching
+R-1073,274,suitcase,green hard-shell suitcase,JA 4687,3,Spanish,searching
+R-1074,133,duffel bag,purple duffel bag,JA 6285,4,Spanish,searching
+R-1075,133,suitcase,purple hard-shell suitcase,JA 9067,2,Spanish,searching
+R-1076,509,suitcase,grey hard-shell suitcase,JA 7467,1,French,searching
+R-1077,451,suitcase,brown hard-shell suitcase,JA 5503,2,English,searching
+R-1078,509,suitcase,red hard-shell suitcase,JA 1315,3,French,searching
+R-1079,212,suitcase,black hard-shell suitcase,JA 1722,2,French,searching
+R-1080,212,suitcase,brown hard-shell suitcase,JA 8964,4,English,searching
+R-1081,133,backpack,black backpack,JA 4874,2,English,searching
+R-1082,274,suitcase,green hard-shell suitcase,JA 9011,2,Spanish,searching
+R-1083,509,suitcase,black hard-shell suitcase,JA 3697,0,French,searching
+R-1084,388,suitcase,black hard-shell suitcase,JA 6312,2,English,searching
+R-1085,212,suitcase,purple hard-shell suitcase,JA 1523,5,Spanish,searching
+R-1086,509,backpack,green backpack,JA 8365,2,Spanish,searching
+R-1087,133,suitcase,blue soft suitcase,JA 8345,2,Spanish,searching
+R-1088,388,suitcase,purple hard-shell suitcase,JA 3654,3,English,"found, delivery booked"
+R-1089,417,duffel bag,grey duffel bag,JA 7523,2,French,searching
+R-1090,212,backpack,purple backpack,JA 6508,1,English,searching
+R-1091,274,duffel bag,silver duffel bag,JA 5287,4,English,searching
+R-1092,274,duffel bag,green duffel bag,JA 2019,4,English,"found, delivery booked"
+R-1093,133,backpack,black backpack,JA 2013,3,French,searching
+R-1094,451,suitcase,grey hard-shell suitcase,JA 8618,0,English,"found, delivery booked"
+R-1095,388,duffel bag,green duffel bag,JA 8302,3,English,searching
+R-1096,133,backpack,purple backpack,JA 7020,3,Spanish,searching
+R-1097,690,backpack,black backpack,JA 3261,3,English,searching
+R-1098,133,suitcase,green soft suitcase,JA 1694,1,Spanish,"found, delivery booked"
+R-1099,133,suitcase,purple soft suitcase,JA 8188,2,English,searching
+R-1100,417,suitcase,blue hard-shell suitcase,JA 1101,1,English,searching
+R-1101,133,suitcase,blue hard-shell suitcase,JA 4662,2,English,searching
+R-1102,690,backpack,purple backpack,JA 2793,5,English,searching
+R-1103,388,suitcase,silver hard-shell suitcase,JA 7235,1,English,searching
+R-1104,133,duffel bag,navy duffel bag,JA 4882,4,French,searching
+R-1105,690,duffel bag,brown duffel bag,JA 9049,1,English,searching
+R-1106,690,backpack,green backpack,JA 1931,2,Spanish,searching
+R-1107,133,suitcase,brown hard-shell suitcase,JA 5220,2,English,searching
+R-1108,451,suitcase,green hard-shell suitcase,JA 5073,1,English,searching
+R-1109,509,suitcase,grey hard-shell suitcase,JA 6713,3,English,"found, delivery booked"
+R-1110,417,suitcase,purple hard-shell suitcase,JA 2615,0,Spanish,searching
+R-1111,451,suitcase,green hard-shell suitcase,JA 2765,0,English,searching
+R-1112,212,duffel bag,purple duffel bag,JA 9369,4,English,searching
+R-1113,133,suitcase,purple hard-shell suitcase,JA 7358,3,English,"found, delivery booked"
+R-1114,451,duffel bag,black duffel bag,JA 5831,3,English,searching
+R-1115,417,suitcase,navy hard-shell suitcase,JA 3726,1,English,searching
+R-1116,133,backpack,grey backpack,JA 1922,2,English,searching
+R-1117,451,suitcase,grey hard-shell suitcase,JA 9842,2,English,searching
+R-1118,690,suitcase,black hard-shell suitcase,JA 5323,4,French,searching
+R-1119,212,suitcase,grey hard-shell suitcase,JA 7819,5,French,searching
+R-1120,451,suitcase,grey hard-shell suitcase,JA 6249,5,English,searching
+R-1121,133,suitcase,blue soft suitcase,JA 5810,3,English,"found, delivery booked"
+R-1122,133,duffel bag,black duffel bag,JA 1724,2,English,searching
+R-1123,274,suitcase,green hard-shell suitcase,JA 6638,2,English,searching
+R-1124,212,suitcase,red hard-shell suitcase,JA 6075,3,Spanish,searching
+R-1125,133,suitcase,green hard-shell suitcase,JA 5816,4,English,"found, delivery booked"
+R-1126,274,suitcase,silver hard-shell suitcase,JA 9322,0,English,"found, delivery booked"
+R-1127,388,suitcase,brown hard-shell suitcase,JA 8010,4,Spanish,searching
+R-1128,690,suitcase,grey hard-shell suitcase,JA 6035,1,English,searching
+R-1129,451,backpack,silver backpack,JA 4609,3,Spanish,searching
+R-1130,133,duffel bag,black duffel bag,JA 8104,5,English,searching
+R-1131,509,suitcase,red soft suitcase,JA 9576,3,Spanish,searching
+R-1132,451,duffel bag,navy duffel bag,JA 9395,4,English,searching
+R-1133,417,duffel bag,blue duffel bag,JA 4202,1,English,searching
+R-1134,417,backpack,navy backpack,JA 6011,3,English,searching
+R-1135,451,duffel bag,green duffel bag,JA 7650,4,English,searching
+R-1136,133,suitcase,blue hard-shell suitcase,JA 7708,2,French,searching
+R-1137,133,suitcase,silver soft suitcase,JA 9151,4,English,searching
+R-1138,451,suitcase,blue hard-shell suitcase,JA 9648,1,French,searching
+R-1139,133,duffel bag,blue duffel bag,JA 2484,2,English,searching
+R-1140,690,suitcase,red soft suitcase,JA 1605,5,English,searching
+R-1141,690,duffel bag,blue duffel bag,JA 8464,1,English,searching
+R-1142,690,suitcase,purple hard-shell suitcase,JA 1405,3,English,searching
+R-1143,451,backpack,brown backpack,JA 2697,5,English,searching
+R-1144,212,suitcase,purple hard-shell suitcase,JA 4990,3,English,searching
+R-1145,690,suitcase,silver hard-shell suitcase,JA 6300,2,Spanish,searching
+R-1146,212,suitcase,silver soft suitcase,JA 9431,3,French,searching
+R-1147,417,suitcase,brown soft suitcase,JA 2427,3,English,searching
+R-1148,388,suitcase,brown hard-shell suitcase,JA 6181,5,Spanish,searching
+R-1149,690,backpack,grey backpack,JA 8849,5,English,searching
+R-1150,451,suitcase,silver hard-shell suitcase,JA 3607,2,English,searching
+R-1151,417,suitcase,black hard-shell suitcase,JA 3102,3,Spanish,"found, delivery booked"
+R-1152,451,duffel bag,black duffel bag,JA 4860,5,English,searching
+R-1153,451,duffel bag,grey duffel bag,JA 8589,5,English,"found, delivery booked"
+R-1154,417,suitcase,brown hard-shell suitcase,JA 9180,1,English,searching
+R-1155,133,suitcase,blue hard-shell suitcase,JA 3502,1,English,searching
+R-1156,690,suitcase,brown hard-shell suitcase,JA 7221,3,English,searching
+R-1157,388,suitcase,green soft suitcase,JA 4810,1,Spanish,searching
+R-1158,417,suitcase,blue hard-shell suitcase,JA 6821,1,Spanish,searching
+R-1159,133,suitcase,green hard-shell suitcase,JA 2419,3,English,"found, delivery booked"
+R-1160,212,backpack,blue backpack,JA 9910,4,English,searching
+R-1161,274,duffel bag,purple duffel bag,JA 2919,2,English,searching
+R-1162,388,suitcase,black hard-shell suitcase,JA 6381,3,Spanish,searching
+R-1163,133,duffel bag,silver duffel bag,JA 7322,1,English,searching
+R-1164,417,duffel bag,black duffel bag,JA 7610,2,English,searching
+R-1165,133,suitcase,navy soft suitcase,JA 4506,0,English,searching
+R-1166,451,suitcase,brown hard-shell suitcase,JA 3168,2,English,searching
+R-1167,133,duffel bag,silver duffel bag,JA 9455,3,English,searching
+R-1168,417,suitcase,green hard-shell suitcase,JA 5688,1,English,searching
+R-1169,417,suitcase,brown hard-shell suitcase,JA 2527,1,English,searching
+R-1170,133,suitcase,green hard-shell suitcase,JA 7856,3,English,searching
+R-1171,690,duffel bag,navy duffel bag,JA 8641,3,English,searching
+R-1172,509,suitcase,blue hard-shell suitcase,JA 2122,3,Spanish,searching
+R-1173,388,suitcase,blue hard-shell suitcase,JA 2569,1,English,searching
+R-1174,212,duffel bag,red duffel bag,JA 6342,4,English,searching
+R-1175,212,suitcase,purple hard-shell suitcase,JA 5420,3,French,searching
+R-1176,509,backpack,green backpack,JA 7387,3,English,searching
+R-1177,690,suitcase,blue soft suitcase,JA 9203,1,Spanish,"found, delivery booked"
+R-1178,274,backpack,purple backpack,JA 1775,2,French,"found, delivery booked"
+R-1179,509,suitcase,grey hard-shell suitcase,JA 9166,0,English,searching
+R-1180,451,suitcase,red hard-shell suitcase,JA 7589,3,English,searching
+R-1181,690,suitcase,silver hard-shell suitcase,JA 4125,4,English,searching
+R-1182,133,backpack,grey backpack,JA 3016,2,English,searching
+R-1183,212,suitcase,silver hard-shell suitcase,JA 6336,1,English,searching
+R-1184,509,duffel bag,silver duffel bag,JA 5942,4,French,searching
+R-1185,388,suitcase,black hard-shell suitcase,JA 4958,1,English,searching
+R-1186,417,backpack,red backpack,JA 5223,2,English,searching
+R-1187,451,duffel bag,red duffel bag,JA 6029,1,Spanish,searching
+R-1188,451,duffel bag,navy duffel bag,JA 1357,1,French,searching
+R-1189,388,suitcase,purple hard-shell suitcase,JA 6937,1,English,searching
+R-1190,417,suitcase,red hard-shell suitcase,JA 3763,2,English,searching
+R-1191,274,suitcase,brown hard-shell suitcase,JA 2676,4,English,"found, delivery booked"
+R-1192,417,suitcase,red soft suitcase,JA 5644,1,English,searching
+R-1193,133,suitcase,purple soft suitcase,JA 5298,4,English,"found, delivery booked"
+R-1194,388,suitcase,silver soft suitcase,JA 6117,1,Spanish,searching
+R-1195,509,suitcase,silver soft suitcase,JA 2640,3,Spanish,searching
+R-1196,388,suitcase,brown soft suitcase,JA 7063,4,English,searching
+R-1197,417,suitcase,purple soft suitcase,JA 3878,1,English,searching
+R-1198,451,suitcase,silver soft suitcase,JA 9611,2,English,searching
+R-1199,274,suitcase,red hard-shell suitcase,JA 3284,4,French,searching
+R-1200,451,duffel bag,red duffel bag,JA 2706,0,English,searching
+R-1201,451,suitcase,grey hard-shell suitcase,JA 7456,2,English,searching
+R-1202,388,suitcase,brown hard-shell suitcase,JA 5732,1,English,searching
+R-1203,274,suitcase,purple hard-shell suitcase,JA 6261,0,English,searching
+R-1204,451,suitcase,brown hard-shell suitcase,JA 6568,3,Spanish,searching
+R-1205,133,duffel bag,red duffel bag,JA 8227,3,French,searching
+R-1206,509,backpack,purple backpack,JA 3377,1,English,searching
+R-1207,212,suitcase,blue soft suitcase,JA 6462,1,English,searching
+R-1208,274,backpack,grey backpack,JA 3875,5,English,"found, delivery booked"
+R-1209,388,suitcase,green soft suitcase,JA 2290,5,English,searching
+R-1210,417,suitcase,purple soft suitcase,JA 8734,1,Spanish,searching
+R-1211,133,backpack,red backpack,JA 1521,4,English,searching
+R-1212,451,duffel bag,red duffel bag,JA 9054,2,English,searching
+R-1213,133,duffel bag,blue duffel bag,JA 7670,4,Spanish,"found, delivery booked"
+R-1214,388,suitcase,navy hard-shell suitcase,JA 9636,2,Spanish,searching
+R-1215,417,suitcase,navy soft suitcase,JA 7156,3,French,searching
+R-1216,212,suitcase,grey hard-shell suitcase,JA 6271,4,English,searching
+R-1217,451,suitcase,silver hard-shell suitcase,JA 2577,4,English,searching
+R-1218,388,backpack,grey backpack,JA 3053,3,English,searching
+R-1219,451,suitcase,green hard-shell suitcase,JA 9650,3,English,searching
+R-1220,212,suitcase,grey hard-shell suitcase,JA 2862,5,English,searching
+R-1221,451,suitcase,brown soft suitcase,JA 5040,3,English,searching
+R-1222,133,suitcase,green hard-shell suitcase,JA 2070,1,English,searching
+R-1223,212,suitcase,silver soft suitcase,JA 1229,2,English,"found, delivery booked"
+R-1224,690,suitcase,grey hard-shell suitcase,JA 8196,5,English,"found, delivery booked"
+R-1225,451,duffel bag,navy duffel bag,JA 6419,2,English,searching
+R-1226,690,duffel bag,brown duffel bag,JA 1065,1,Spanish,searching
+R-1227,417,suitcase,grey hard-shell suitcase,JA 4616,4,English,searching
+R-1228,388,suitcase,navy hard-shell suitcase,JA 8045,3,Spanish,"found, delivery booked"
+R-1229,451,suitcase,black hard-shell suitcase,JA 4457,2,Spanish,searching
+R-1230,388,backpack,purple backpack,JA 7471,3,English,searching
+R-1231,274,suitcase,grey hard-shell suitcase,JA 8444,1,Spanish,searching
+R-1232,212,backpack,brown backpack,JA 7912,4,English,"found, delivery booked"
+R-1233,212,suitcase,red hard-shell suitcase,JA 6472,0,English,searching
+R-1234,212,suitcase,silver hard-shell suitcase,JA 5725,3,Spanish,searching
+R-1235,451,suitcase,brown hard-shell suitcase,JA 3201,0,English,searching
+R-1236,388,backpack,red backpack,JA 3849,1,English,searching
+R-1237,212,suitcase,navy hard-shell suitcase,JA 1871,3,Spanish,"found, delivery booked"
+R-1238,509,suitcase,silver hard-shell suitcase,JA 4952,3,English,searching
+R-1239,690,backpack,blue backpack,JA 7169,3,English,searching
+R-1240,212,backpack,grey backpack,JA 6061,3,English,"found, delivery booked"
+R-1241,451,suitcase,green hard-shell suitcase,JA 9438,2,English,searching
+R-1242,690,suitcase,red hard-shell suitcase,JA 5698,1,English,searching
+R-1243,451,duffel bag,brown duffel bag,JA 2325,3,English,searching
+R-1244,212,suitcase,grey hard-shell suitcase,JA 7928,4,English,searching
+R-1245,388,suitcase,black soft suitcase,JA 9937,5,Spanish,searching
+R-1246,212,suitcase,grey hard-shell suitcase,JA 4061,3,English,searching
+R-1247,212,backpack,blue backpack,JA 5104,0,Spanish,searching
+R-1248,274,suitcase,silver hard-shell suitcase,JA 5599,2,English,searching
+R-1249,212,suitcase,grey hard-shell suitcase,JA 6176,2,English,searching
+R-1250,509,backpack,green backpack,JA 1883,1,Spanish,searching
+R-1251,212,suitcase,green soft suitcase,JA 5269,2,Spanish,searching
+R-1252,388,suitcase,purple hard-shell suitcase,JA 4718,3,Spanish,searching
+R-1253,212,suitcase,grey hard-shell suitcase,JA 1707,1,Spanish,searching
+R-1254,690,backpack,silver backpack,JA 5148,2,English,searching
+R-1255,451,backpack,black backpack,JA 7867,1,English,searching
+R-1256,509,backpack,navy backpack,JA 6418,3,Spanish,searching
+R-1257,690,duffel bag,black duffel bag,JA 3605,1,Spanish,"found, delivery booked"
+R-1258,509,suitcase,green hard-shell suitcase,JA 9495,2,English,searching
+R-1259,274,backpack,silver backpack,JA 7524,1,English,searching
+R-1260,509,suitcase,purple soft suitcase,JA 9410,3,English,searching
+R-1261,274,suitcase,grey hard-shell suitcase,JA 9186,2,English,searching
+R-1262,388,duffel bag,blue duffel bag,JA 5283,3,English,searching
+R-1263,212,suitcase,purple soft suitcase,JA 3580,2,English,searching
+R-1264,417,backpack,purple backpack,JA 2036,0,French,searching
+R-1265,690,suitcase,grey hard-shell suitcase,JA 3762,3,English,searching
+R-1266,133,suitcase,blue soft suitcase,JA 5249,3,English,"found, delivery booked"
+R-1267,212,suitcase,navy hard-shell suitcase,JA 3316,1,English,searching
+R-1268,451,duffel bag,silver duffel bag,JA 9262,5,English,searching
+R-1269,690,suitcase,black soft suitcase,JA 2410,1,English,searching
+R-1270,388,suitcase,navy hard-shell suitcase,JA 6990,5,Spanish,searching
+R-1271,133,duffel bag,green duffel bag,JA 8022,3,English,"found, delivery booked"
+R-1272,274,duffel bag,black duffel bag,JA 9349,5,English,searching
+R-1273,274,backpack,black backpack,JA 8656,1,English,searching
+R-1274,509,suitcase,blue soft suitcase,JA 2446,1,Spanish,"found, delivery booked"
+R-1275,274,suitcase,brown hard-shell suitcase,JA 3934,3,English,searching
+R-1276,212,duffel bag,grey duffel bag,JA 4410,4,English,searching
+R-1277,690,suitcase,grey soft suitcase,JA 4497,3,English,searching
+R-1278,212,duffel bag,green duffel bag,JA 1716,0,English,searching
+R-1279,690,suitcase,black soft suitcase,JA 6644,3,English,searching
+R-1280,451,backpack,grey backpack,JA 3210,3,English,"found, delivery booked"
+R-1281,690,suitcase,red hard-shell suitcase,JA 1624,5,Spanish,searching
+R-1282,388,suitcase,silver hard-shell suitcase,JA 1700,3,English,searching
+R-1283,274,suitcase,black hard-shell suitcase,JA 6514,3,English,searching
+R-1284,388,suitcase,silver soft suitcase,JA 1392,2,Spanish,searching
+R-1285,417,suitcase,green hard-shell suitcase,JA 9843,1,French,searching
+R-1286,212,suitcase,blue hard-shell suitcase,JA 4927,4,French,searching
+R-1287,133,backpack,red backpack,JA 3833,3,English,searching
+R-1288,388,suitcase,grey hard-shell suitcase,JA 9243,1,English,searching
+R-1289,212,backpack,black backpack,JA 5009,4,French,searching
+R-1290,417,duffel bag,silver duffel bag,JA 4842,3,English,"found, delivery booked"
+R-1291,388,backpack,navy backpack,JA 8019,3,English,searching
+R-1292,274,backpack,blue backpack,JA 5769,3,English,searching
+R-1293,451,duffel bag,blue duffel bag,JA 9052,3,English,searching
+R-1294,509,suitcase,navy hard-shell suitcase,JA 3350,4,English,searching
+R-1295,451,duffel bag,green duffel bag,JA 4034,4,English,searching
+R-1296,274,suitcase,silver hard-shell suitcase,JA 5043,3,French,searching
+R-1297,509,backpack,red backpack,JA 3616,2,English,"found, delivery booked"
+R-1298,212,backpack,green backpack,JA 3740,3,English,searching
+R-1299,274,suitcase,blue hard-shell suitcase,JA 9846,3,Spanish,searching
+R-1300,509,suitcase,grey hard-shell suitcase,JA 7474,5,English,searching
+R-1301,451,suitcase,navy hard-shell suitcase,JA 2134,4,English,searching
+R-1302,388,suitcase,green hard-shell suitcase,JA 5443,2,English,searching
+R-1303,212,suitcase,brown hard-shell suitcase,JA 3636,1,French,searching
+R-1304,388,duffel bag,red duffel bag,JA 1302,1,Spanish,searching
+R-1305,690,suitcase,green hard-shell suitcase,JA 6655,4,French,searching
+R-1306,509,suitcase,grey soft suitcase,JA 7740,3,Spanish,searching
+R-1307,133,duffel bag,navy duffel bag,JA 8777,1,French,searching
+R-1308,388,suitcase,silver soft suitcase,JA 9547,3,Spanish,searching
+R-1309,388,suitcase,purple hard-shell suitcase,JA 7706,0,English,searching
+R-1310,451,suitcase,green hard-shell suitcase,JA 4594,1,English,searching
+R-1311,417,suitcase,grey soft suitcase,JA 3208,2,French,"found, delivery booked"
+R-1312,133,duffel bag,silver duffel bag,JA 2841,4,English,"found, delivery booked"
