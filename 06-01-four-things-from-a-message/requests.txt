@@ -1,0 +1,4 @@
+1 key phrases: List the key phrases in that message.
+2 named things: List the names, places, dates and numbers in that message, with the type of each.
+3 feeling: Is that message positive, negative, neutral or mixed? One word, then one sentence why.
+4 shorter: Summarize that message in one sentence.
