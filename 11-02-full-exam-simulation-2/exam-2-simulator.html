@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice exam</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #15181d; --muted: #5a6370; --line: #d9dde3;
+  --accent: #1f6feb; --accent-ink: #ffffff; --good: #137a3a; --good-bg: #e6f4ea; --bad: #b42318; --bad-bg: #fdecea;
+  --mark: #fff4d6; --mark-line: #c98a00; --focus: #1f6feb;
+  --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216; --panel: #171b21; --ink: #e8ebef; --muted: #9aa4b1; --line: #2b313a;
+    --accent: #4c8dff; --accent-ink: #0b0d10; --good: #4cc27a; --good-bg: #13291c; --bad: #ff7b72; --bad-bg: #321715;
+    --mark: #2d2612; --mark-line: #d9a400; --focus: #79a8ff; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1216; --panel: #171b21; --ink: #e8ebef; --muted: #9aa4b1; --line: #2b313a;
+  --accent: #4c8dff; --accent-ink: #0b0d10; --good: #4cc27a; --good-bg: #13291c; --bad: #ff7b72; --bad-bg: #321715;
+  --mark: #2d2612; --mark-line: #d9a400; --focus: #79a8ff; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.brand { font-weight: 700; font-size: 15px; color: var(--muted); letter-spacing: .02em; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 21px; margin: 28px 0 10px; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+button { font: inherit; cursor: pointer; }
+.btn {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px;
+  padding: 10px 16px; font-weight: 600; min-height: 44px;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-visible, .navq:focus-visible, .mode:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.spread { justify-content: space-between; }
+.modes { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; margin: 20px 0; }
+@media (max-width: 640px) { .modes { grid-template-columns: 1fr; } }
+.mode { border: 2px solid var(--line); border-radius: var(--radius); padding: 16px; display: block; cursor: pointer; }
+.mode input { margin-right: 8px; }
+.mode.on { border-color: var(--accent); }
+.mode b { display: inline-block; margin-bottom: 4px; }
+.kicker { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.scenario { margin: 12px 0 8px; }
+.question { font-size: 21px; font-weight: 700; line-height: 1.35; margin: 8px 0 6px; }
+.hint { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.opts { display: grid; gap: 10px; margin: 8px 0 18px; }
+.opt {
+  display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; text-align: left; width: 100%;
+  border: 2px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); padding: 12px 14px;
+}
+.opt .letter {
+  width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center;
+  font-weight: 700; font-size: 15px;
+}
+.opt.multi .letter { border-radius: 7px; }
+.opt[aria-checked="true"] { border-color: var(--accent); }
+.opt[aria-checked="true"] .letter { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.opt.right { border-color: var(--good); background: var(--good-bg); }
+.opt.right .letter { background: var(--good); border-color: var(--good); color: var(--accent-ink); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.wrong .letter { background: var(--bad); border-color: var(--bad); color: var(--accent-ink); }
+.opt .why { grid-column: 2; margin-top: 6px; font-size: 15.5px; color: var(--ink); }
+.opt .tag { font-size: 13px; font-weight: 700; letter-spacing: .03em; display: block; margin-top: 4px; }
+.opt.right .tag { color: var(--good); }
+.opt.wrong .tag { color: var(--bad); }
+.opt:disabled { cursor: default; opacity: 1; }
+.clock { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.clock .digits { font-size: 22px; font-weight: 700; min-width: 64px; text-align: right; }
+.clock.low .digits { color: var(--bad); }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 10px 0 18px; }
+.bar > i { display: block; height: 100%; background: var(--accent); width: 100%; transition: width .25s linear; }
+.clock.low + .bar > i, .bar.low > i { background: var(--bad); }
+.verdict { border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; font-weight: 600; }
+.verdict.good { background: var(--good-bg); color: var(--good); }
+.verdict.bad { background: var(--bad-bg); color: var(--bad); }
+.objective { font-size: 14px; color: var(--muted); margin: -6px 0 14px; }
+.nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; margin: 18px 0 0; }
+.navq { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; min-height: 40px; font-size: 14px; font-weight: 600; position: relative; }
+.navq.done { background: var(--good-bg); border-color: var(--good); }
+.navq.flag::after { content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--mark-line); }
+.navq.here { outline: 2px solid var(--accent); outline-offset: 1px; }
+.score { font-size: 44px; font-weight: 800; line-height: 1; margin: 6px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+details.rev { border: 1px solid var(--line); border-radius: var(--radius); margin: 10px 0; background: var(--panel); }
+details.rev > summary { cursor: pointer; padding: 12px 14px; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+details.rev > summary::-webkit-details-marker { display: none; }
+details.rev .body { padding: 0 14px 14px; }
+.pill { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.note { border-left: 4px solid var(--mark-line); background: var(--mark); padding: 10px 14px; border-radius: 6px; margin: 14px 0; }
+.hidden { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+footer { margin-top: 28px; font-size: 13.5px; color: var(--muted); }
+@media print {
+  .btn, .clock, .bar, .nav, header.top .row { display: none !important; }
+  body { background: #fff; color: #000; }
+  details.rev { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand" id="examName">Practice exam</div>
+    <div class="row">
+      <button class="btn" id="themeBtn" type="button" aria-label="Switch between light and dark">Light / dark</button>
+    </div>
+  </header>
+
+  <!-- start -->
+  <section class="panel" id="startView">
+    <h1 id="startTitle">Practice exam</h1>
+    <p class="muted" id="startLine"></p>
+    <div class="modes" role="radiogroup" aria-label="How to take the exam">
+      <label class="mode on" id="modePracticeLbl">
+        <input type="radio" name="mode" value="practice" checked>
+        <b>One question at a time</b>
+        <span class="muted small" id="modePracticeText" style="display:block"></span>
+      </label>
+      <label class="mode" id="modeExamLbl">
+        <input type="radio" name="mode" value="exam">
+        <b>Whole exam</b>
+        <span class="muted small" id="modeExamText" style="display:block"></span>
+      </label>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="startBtn" type="button">Start</button>
+    </div>
+    <p class="muted small" style="margin-top:16px">Keys: <code>A</code> to <code>D</code> choose an option, <code>Enter</code> checks the answer or moves on.</p>
+    <div class="note hidden" id="noBank">This page holds no questions yet.</div>
+  </section>
+
+  <!-- one question -->
+  <section class="panel hidden" id="qView" aria-live="off">
+    <div class="row spread">
+      <div class="kicker" id="kicker"></div>
+      <div class="clock" id="clock">
+        <span class="sr" id="clockLabel"></span>
+        <span class="digits" id="digits">1:00</span>
+        <button class="btn" id="pauseBtn" type="button">Pause</button>
+      </div>
+    </div>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+    <div class="verdict hidden" id="verdict" role="status"></div>
+    <div class="objective hidden" id="objective"></div>
+    <p class="scenario" id="scenario"></p>
+    <div class="question" id="question"></div>
+    <div class="hint" id="hint"></div>
+    <div class="opts" id="opts"></div>
+    <div class="row spread">
+      <div class="row">
+        <button class="btn hidden" id="prevBtn" type="button">Previous</button>
+        <button class="btn hidden" id="flagBtn" type="button" aria-pressed="false">Mark for review</button>
+      </div>
+      <div class="row">
+        <button class="btn hidden" id="finishBtn" type="button">Finish exam</button>
+        <button class="btn primary" id="mainBtn" type="button">Check answer</button>
+      </div>
+    </div>
+    <div class="nav hidden" id="navGrid" aria-label="Questions"></div>
+    <div class="sr" id="announce" aria-live="polite"></div>
+  </section>
+
+  <!-- results -->
+  <section class="panel hidden" id="resultView">
+    <div class="kicker">Your result</div>
+    <div class="score" id="scoreBig"></div>
+    <p id="scoreLine"></p>
+    <p class="muted small" id="scoreNote"></p>
+    <h2>By domain</h2>
+    <table id="domainTable"><thead><tr><th>Domain</th><th>Right</th></tr></thead><tbody></tbody></table>
+    <h2>Objectives to study again</h2>
+    <p class="muted small" id="studyIntro"></p>
+    <table id="studyTable"><thead><tr><th>Objective</th><th>What it asks</th><th>Missed</th></tr></thead><tbody></tbody></table>
+    <h2>Every question, explained</h2>
+    <div class="row" style="margin-bottom:6px">
+      <label class="small"><input type="checkbox" id="onlyMissed"> Show only the questions I missed</label>
+    </div>
+    <div id="review"></div>
+    <div class="row" style="margin-top:22px">
+      <button class="btn primary" id="againBtn" type="button">Start again</button>
+      <button class="btn" id="printBtn" type="button">Print this page</button>
+    </div>
+  </section>
+
+  <footer id="foot">Practice questions written for this course. They are not questions from the real exam, and the count on this page is a study guide, not an exam score.</footer>
+</div>
+
+<script type="application/json" id="bank">{"exam": "Exam AI-901: Microsoft Azure AI Fundamentals", "title": "Practice exam 2", "seconds_per_question": 60, "chapters": {"size": 10, "intro": "How this second exam runs", "closing": "After the second exam"}, "questions": [{"id": "farm-slips", "objective": "D1.3.1", "scenario": "Greenhollow Farm Co-operative is reviewing four ideas for AI.", "question": "Which idea is an information extraction workload?", "options": ["Write a monthly newsletter about the harvest", "Spot the bruised apples in a photo of a crate", "Read the farm name, date and weight from photos of paper delivery slips into a table", "Answer members' spoken questions with a spoken reply"], "answer": 3, "explanations": ["Writing a newsletter makes new content, so it's generative AI. Nothing is pulled out of a document.", "Finding bruised apples is computer vision: it says what is in the picture. It returns no named values, such as a date or a weight.", "Information extraction turns a document into named values. So the farm, the date and the weight on each slip become fields in the table.", "A spoken question and a spoken answer are speech work: speech recognition first, then speech synthesis."]}, {"id": "uni-scores", "objective": "D1.1.1", "scenario": "Hartwell University's admissions office uses an AI system to score applications. Staff worry that applicants from some backgrounds get lower scores for the same grades.", "question": "Which practice best supports fairness?", "options": ["Tell every applicant that AI helps score applications", "Encrypt the stored applications and limit who can open them", "Make the application form work with screen readers", "Test the scores across groups of applicants, and score only on criteria that matter for study"], "answer": 4, "explanations": ["Telling applicants about AI is transparency. It's honest, yet the scores stay just as slanted.", "Encryption and limited access protect personal data, which is privacy and security. The scores themselves don't change.", "A form that works with screen readers lets more people apply, which is inclusiveness. The worry here is about the scores, so this misses it.", "Fairness means no group is treated worse than another. Testing across groups shows a slant, and scoring only on study criteria keeps background out of the score."]}, {"id": "news-flood-prompt", "objective": "D2.1.1", "scenario": "An editor at the Northgate Courier types: Write about the flood. The model returns a long, general essay about floods everywhere.", "question": "Which prompt would work best instead?", "options": ["Write about the flood, and make it better", "Summarize the attached flood report in three sentences for our readers, then list the closed roads", "You are a creative writer. Write anything you like about floods", "Write about the flood again, with a higher temperature"], "answer": 2, "explanations": ["Make it better adds no detail, so the model still has to guess what the editor wants.", "A good prompt is clear and specific, with context and the shape of the answer. This one names the source, the readers, the length and a list for the roads.", "A creative role with no topic, reader or length invites an even wider answer.", "Temperature sets how varied the answer is. It gives the model no facts and no shape, so the essay stays general."]}, {"id": "water-river-bank", "objective": "D1.2.1", "scenario": "Silverbrook Water's assistant reads the message: The river has risen over its bank near the pump station.", "question": "Which part of a language model uses the word river to work out what bank means here?", "options": ["Tokenization", "Temperature", "Attention", "Max output tokens"], "answer": 3, "explanations": ["Tokenization only cuts the text into tokens. It says nothing about what one token means next to another.", "Temperature sets how much chance the model uses when it picks the next token. It plays no part in reading the message.", "Attention lets each token look back at the earlier tokens and give each a weight. River gets a high weight, so bank is read as the edge of a river.", "Max output tokens stops the answer after a set number of tokens. It decides length, so it can't settle a meaning."]}, {"id": "warehouse-layout", "objective": "D2.4.1", "scenario": "The Quayline Logistics warehouse scans delivery notes. Staff want the text of each note together with its paragraphs and tables, as they're laid out on the page. They need no named fields.", "question": "Which Content Understanding analyzer fits best?", "options": ["The Layout analyzer", "The Read analyzer", "The Receipt analyzer", "A custom analyzer with a schema of fields"], "answer": 1, "explanations": ["Layout reads the text and also keeps its structure, such as paragraphs and tables. That's exactly the shape the staff asked for.", "Read pulls out the raw text only, so the paragraphs and tables would be lost.", "Receipt maps the text of a receipt to named fields, such as the total. The staff want the page's structure, and they need no fields.", "A custom analyzer returns the fields of your own schema. Here no fields are wanted, so a schema is work for nothing."]}, {"id": "bank-loans", "objective": "D1.1.5", "scenario": "Ashcombe Bank uses an AI system to help decide on loan applications at its branches.", "question": "Which action best supports transparency?", "options": ["Name a manager who answers for every loan decision", "Tell applicants that AI helps decide, and describe the kind of data it learned from", "Check that applicants from every town are approved at similar rates for similar finances", "Store each application only as long as the law requires"], "answer": 2, "explanations": ["A manager who answers for decisions is accountability. Someone is responsible, yet applicants still don't know that AI is involved.", "Transparency means people are told that they deal with AI, what it does and what it can't do. So the bank says that AI helps, and what it learned from, without giving away confidential data.", "Comparing approval rates across towns checks for a slant, which is fairness.", "Keeping data only as long as needed protects personal data, which is privacy and security."]}, {"id": "farm-harvest-file", "objective": "D2.1.4", "scenario": "Greenhollow's agent receives a spreadsheet file with each member farm's harvest. Members ask it for the total for each crop, and a chart.", "question": "Which tool should the co-operative add to the agent?", "options": ["Web search", "A knowledge base of farming guides", "A higher max output tokens setting", "Code Interpreter"], "answer": 4, "explanations": ["Web search brings public pages. The harvest figures are in the members' own file, so the web can't add them up.", "A knowledge base lets the agent search documents and cite them. Searching guides adds up nothing.", "Max output tokens only sets how long an answer may be. A longer answer is still a guess at the totals.", "Code Interpreter writes and runs small programs, so it can add up the numbers in the file and draw the chart."]}, {"id": "hotel-reviews", "objective": "D1.3.2", "scenario": "Larkspur Hotels collects guest reviews. For each review, it wants to know whether the guest sounds pleased or unhappy, and which staff members are named.", "question": "Which two techniques should it use? Choose two.", "options": ["Key phrase extraction", "Sentiment analysis", "Language detection", "Entity detection"], "answer": [2, 4], "explanations": ["Key phrase extraction finds the main points of a review. It tells what the stay was about, yet it gives no feeling, and listing every name is the job of entity detection.", "Sentiment analysis decides whether a text sounds positive, negative or neutral. That answers how the guest feels.", "Language detection says which language a review is written in. It gives no feeling and no names.", "Entity detection finds the names in a text, such as people, places and dates. That gives the staff members who are named."]}, {"id": "bank-voice-wait", "objective": "D2.2.3", "scenario": "Ashcombe Bank's voice agent looks up branch opening hours with a tool. While the tool runs, callers hear several seconds of silence, and some hang up.", "question": "Which setting should the bank turn on?", "options": ["Interim responses", "A longer silence duration for turn detection", "A different voice", "A higher temperature"], "answer": 1, "explanations": ["An interim response is a short spoken filler, such as one moment while I check. It covers the wait, so callers know the agent is still working.", "Silence duration is how long the agent waits before it decides the caller has finished. A longer wait adds even more silence to the call.", "A voice changes how the answer sounds. The silence comes from the tool's wait, so a new voice leaves it in place.", "Temperature sets how varied the answers are. It does nothing about a pause while a tool runs."]}, {"id": "news-reply-cost", "objective": "D1.2.3", "scenario": "The Northgate Courier's assistant drafts replies to readers. The finance team wants to cap how many tokens each reply may use, so that no single reply runs up the cost.", "question": "Which setting should the team change?", "options": ["Temperature", "Tokens per minute", "Model version", "Max output tokens"], "answer": 4, "explanations": ["Temperature sets how much chance the model uses when it picks the next token. It changes how varied a reply is, so a reply can still run long.", "Tokens per minute is how much work the whole deployment may handle in a minute. It limits capacity across all replies, so one reply can still be as long as before.", "The model version is the exact release that the deployment runs. Changing it sets no limit on length.", "Max output tokens stops the answer after a set number of tokens. That caps each reply, and with it the cost of each reply."]}, {"id": "uni-system-role", "objective": "D2.1.3", "scenario": "A developer at Hartwell University writes a Python chat app with the Responses API. Every answer must follow the admissions office's rules: be brief, and never promise a place.", "question": "Where should the app put these rules in each request?", "options": ["In the deployment name", "In a message with the system role, ahead of the user's message", "In a second request, sent after the answer arrives", "In the API key"], "answer": 2, "explanations": ["The deployment name only says which deployed model should answer. It carries no rules.", "The system prompt tells the model which rules to follow, and it is sent ahead of every question. In code, that's a message with the system role, placed before the user's message.", "Rules sent after the answer come too late, because the model has already written it.", "The API key proves that the request is yours. The model never reads it as an instruction."]}, {"id": "farm-weed-area", "objective": "D1.3.4", "scenario": "Greenhollow's drone photographs each field. The co-operative wants the exact area covered by weeds, marked dot by dot, to work out how much spray each field needs.", "question": "Which computer vision technique fits?", "options": ["Image classification", "Object detection", "Optical character recognition", "Semantic segmentation"], "answer": 4, "explanations": ["Image classification gives the whole photo one label, such as weeds. It can't say how much of the field they cover.", "Object detection draws a box around each thing it finds. A box around a patch of weeds also holds crop and soil, so the area comes out too large.", "Optical character recognition finds letters and numbers in a picture. A field has no text to read.", "Semantic segmentation marks, dot by dot, which part of the picture belongs to which thing. That gives the exact area of the weeds."]}, {"id": "warehouse-analyzer-id", "objective": "D2.4.4", "scenario": "A Quayline developer calls Content Understanding from Python to read supplier invoices with Microsoft's ready-made invoice analyzer.", "question": "Which value tells the service which analyzer to run?", "options": ["The model's deployment name", "The name of the project's agent", "The analyzer ID, prebuilt-invoice", "The resource group name"], "answer": 3, "explanations": ["A deployment name says which deployed model should answer a chat request. Content Understanding asks for an analyzer.", "An agent's name picks an agent in a Foundry project. An analyzer is a different thing, with an ID of its own.", "Each analyzer has an ID, and the code passes it when it starts the analysis. Microsoft's ready-made invoice analyzer is prebuilt-invoice.", "A resource group is a named box that holds Azure resources. The service never uses it to pick an analyzer."]}, {"id": "theatre-seat-plan", "objective": "D1.1.4", "scenario": "Pellingham Playhouse's AI booking assistant shows the seating plan only as a picture with no text. Visitors who use a screen reader can't choose a seat at all.", "question": "Which responsible AI principle does this fail?", "options": ["Fairness", "Inclusiveness", "Transparency", "Reliability and safety"], "answer": 2, "explanations": ["Fairness asks whether a group is treated worse, for example with worse seats or prices. Here these visitors can't book at all, so the question is who can use it.", "Inclusiveness means a system works for everyone, also for people who can't see well. Some visitors can't use this assistant at all.", "Transparency means telling people that they deal with AI. Telling them changes nothing, because they still can't choose a seat.", "The assistant works as built and gives no wrong result. The problem is who can use it, which is inclusiveness."]}, {"id": "water-transcript", "objective": "D2.2.2", "scenario": "Silverbrook Water's voice agent uses a native speech-to-speech model. A tester reads only the written transcripts of the test calls and finds no problems. Callers still say the agent is hard to follow.", "question": "Why isn't the transcript enough to judge the calls?", "options": ["The model works on the audio directly, and its transcript is a separate output", "The model answered from the transcript, so the transcript is the whole story", "A speech-to-speech model makes no transcript at all", "The transcript already shows the pace and the pauses of each reply"], "answer": 1, "explanations": ["A native speech-to-speech model takes the spoken question in and gives the spoken answer out directly. The transcript is written alongside, so a reply that is too long or too fast only shows when you listen.", "That's how a text-based model works: speech recognition first, then an answer from the text. This model answers from the audio itself.", "The tester read transcripts of these very calls, so the model does make one. It just leaves out how the reply sounded.", "A transcript holds the words. Pace and pauses live only in the audio, so they have to be heard."]}, {"id": "news-analysis-model", "objective": "D1.2.2", "scenario": "The Northgate Courier wants an assistant that drafts long analysis pieces on any subject, from city budgets to sport, with careful reasoning. Quality matters more than cost.", "question": "Which kind of model fits best?", "options": ["A small language model", "An embedding model", "A large language model", "An image generation model"], "answer": 3, "explanations": ["A small language model is faster and cheaper, and good enough for simpler, focused jobs. Long reasoning on any subject asks for more.", "An embedding model turns text into lists of numbers that stand for its meaning. It's used to compare texts, so it writes no articles.", "A large language model brings breadth and reasoning across many subjects. It costs more to use, and here quality comes first.", "An image generation model makes pictures from words, and the paper needs written pieces."]}, {"id": "warehouse-new-chat", "objective": "D2.1.2", "scenario": "A Quayline developer tests a deployed model in the playground. After a long test chat, the developer changes the Instructions and wants the next answer to ignore every earlier message.", "question": "What should the developer do?", "options": ["Raise the deployment's tokens per minute limit", "Lower the temperature", "Delete the Foundry project", "Start a new chat in the playground"], "answer": 4, "explanations": ["Tokens per minute is how much work the deployment may handle in a minute. It changes capacity, and the earlier messages are still sent.", "Temperature sets how varied the answers are. The earlier messages are still sent with the next question.", "Deleting the project removes the deployment and everything else in it. That's far more than clearing one chat, so the test would start again from nothing.", "The playground sends the conversation history again with each new question. A new chat clears that history, so the next answer starts from the new instructions alone."]}, {"id": "farm-robot-spray", "objective": "D1.1.2", "scenario": "Greenhollow uses a field robot with a camera that sprays the weeds it finds. Now and then it mistakes a young crop plant for a weed.", "question": "Which practice best supports reliability and safety?", "options": ["Spray only when the robot's confidence is above a set threshold", "Publish a page that explains how the robot was trained", "Delete the camera images at the end of each day", "Name a farm manager who answers for the robot's mistakes"], "answer": 1, "explanations": ["An AI system can be wrong, so it must not cause harm when it is. Acting only above a confidence threshold means an unsure plant is left alone.", "Explaining how the robot was trained is transparency. The robot would still spray young crops.", "Deleting images protects data, which is privacy and security. It does nothing about a wrong spray.", "Naming a person who answers for mistakes is accountability. That matters, yet the crop is still sprayed by mistake."]}, {"id": "news-image-base64", "objective": "D2.3.2", "scenario": "The Northgate Courier's app asks a deployed image generation model for an illustration. The picture comes back inside the response as Base64 text.", "question": "What must the app do to save the picture as an image file?", "options": ["Send the text to optical character recognition", "Turn the Base64 text back into image data, then write it to a file", "Check the job's status until it is complete", "Ask the model again for a web address"], "answer": 2, "explanations": ["Optical character recognition finds letters in a picture. Base64 is the picture written as text, so there's nothing to read.", "Base64 writes a file as plain text, so that it can travel inside a request or a response. Turned back into image data and written to a file, it's the picture again.", "Checking a job's status is for work that the service finishes later, such as a video. Here the picture is already in the response.", "Asking again makes a new picture and costs another request. The picture the app holds is already complete."]}, {"id": "hotel-action-tools", "objective": "D2.1.4", "scenario": "Larkspur Hotels is planning four tools for its guest agent.", "question": "Which two are action tools? Choose two.", "options": ["Search the hotel's policy documents", "Look up today's weather on the web", "Book a table at the hotel restaurant", "Send the guest a confirmation email"], "answer": [3, 4], "explanations": ["Searching documents brings information to the agent, which makes it a knowledge tool.", "A web search brings information too, so it's a knowledge tool.", "Booking a table changes something in the world, so it's an action tool.", "Sending an email does something on the guest's behalf, which makes it an action tool."]}, {"id": "warehouse-number-place", "objective": "D1.3.5", "scenario": "Quayline's delivery notes come from many suppliers. The same kind of six-digit number can be an order number on one note and a phone number on another.", "question": "Besides the text itself, what does field extraction use to decide which field a number belongs to?", "options": ["The file name of the scan", "The size of the scanned file", "Where the number stands on the page, and the label beside it", "The time when the note was scanned"], "answer": 3, "explanations": ["A file name is chosen by whoever saved the scan. It says nothing about one number on the page.", "The file's size depends on the picture as a whole, so it can't tell one number from another.", "Field extraction looks at where a text stands and which label sits next to it. So a number beside the word order is read as the order number, wherever the note prints it.", "The scan time is the same for every number on the note, so it can't separate them."]}, {"id": "hotel-language-mcp", "objective": "D2.2.1", "scenario": "Larkspur Hotels' agent must find the language of each guest message and hide personal details, with the same structured result every time. The developer wants no Azure Language REST calls in the agent's code.", "question": "What should the developer add to the agent?", "options": ["The Azure Language MCP server, as a tool", "A higher temperature", "Code Interpreter", "A second chat model deployment"], "answer": 1, "explanations": ["The MCP server plugs Azure Language into the agent as a tool. So the agent gets the same structured result every run, with no REST calls in its code.", "Temperature makes a chat model's wording more or less varied. A chat model still can't promise the same structured result every run.", "Code Interpreter writes and runs small programs, for example to add up numbers. It has no language detection or redaction of its own.", "A second chat model answers in wording that may differ each run, and the hotel asked for the same result every time."]}, {"id": "news-blame", "objective": "D1.1.6", "scenario": "The Northgate Courier publishes AI-written news summaries. One summary gets a council vote wrong. Asked who will fix it, the editor says: the AI wrote it, so the mistake isn't ours.", "question": "Which principle does the editor's answer ignore?", "options": ["Transparency", "Reliability and safety", "Fairness", "Accountability"], "answer": 4, "explanations": ["Transparency means readers are told that AI wrote the summary. Telling them doesn't settle who fixes the mistake.", "Reliability and safety asks for testing, because AI can be wrong. The wrong summary shows that risk, yet the editor's answer is about who is responsible.", "Fairness is about a group being treated worse, and nobody here is treated worse than anyone else.", "Accountability means people answer for what the system does, never the AI. The paper published the summary, so the paper answers for it."]}, {"id": "farm-crate-fields", "objective": "D2.4.2", "scenario": "Greenhollow sends photos of crate labels to a Content Understanding analyzer whose schema holds three fields: farm, crop and weight.", "question": "What comes back for each field?", "options": ["A new photo with a box drawn around the field", "Its value and a confidence score, in JSON", "A spoken summary of the label", "The label's raw text, with no field names"], "answer": 2, "explanations": ["Drawing boxes is object detection, and it returns no named values.", "Content Understanding returns the fields of the schema in JSON. Each one carries the value it found and a confidence score, so the app can check the unsure ones.", "A spoken summary would be speech synthesis. The service returns data that an app can store.", "Raw text without names is what plain optical character recognition gives. The schema is there to name each value."]}, {"id": "hotel-feedback-card", "objective": "D2.3.1", "scenario": "Larkspur's app sends a photo of a handwritten guest feedback card to a deployed vision-enabled model, together with the question: What did this guest complain about?", "question": "What can the model do with this request?", "options": ["Return only the photo's pixel values", "Draw a box around each word on the card", "Make a new picture of the card", "Read the writing in the photo and answer the question in plain words"], "answer": 4, "explanations": ["Pixel values are how the computer stores the photo. The model works from them, and it answers in words.", "Boxes around things are object detection. The guest's complaint is a meaning, and no box gives a meaning.", "Making new pictures is image generation, and nobody asked for a picture.", "A multimodal model takes in the picture and the question together. So it can read the text in the image and answer about it in plain words."]}, {"id": "theatre-flat-voice", "objective": "D1.3.3", "scenario": "Pellingham Playhouse uses speech synthesis for its foyer announcements. Every word is pronounced correctly, yet the voice sounds flat and robotic.", "question": "Which part of speech synthesis should improve?", "options": ["The prosody", "The acoustic model", "The phonemes", "Batch transcription"], "answer": 1, "explanations": ["Prosody is the rhythm and melody of speech: pitch, pauses and stress. Flat prosody makes a voice sound robotic, even when every sound is right.", "The acoustic model matches slices of sound to phonemes during speech recognition. Here audio is made, so it plays no part.", "Phonemes are the small sounds that words are made of. They're already right, because every word is pronounced correctly.", "Batch transcription writes down many recorded files as one job. That's speech recognition, which runs the other way."]}, {"id": "bank-agent-name", "objective": "D2.1.5", "scenario": "An Ashcombe Bank developer writes a Python app for the branch help agent in the bank's Foundry project. The code connects to the project, then gets a client for one agent.", "question": "Which value does the code pass to say which agent should answer?", "options": ["The model's deployment name", "The agent's name", "The API key of the project", "The region of the Foundry resource"], "answer": 2, "explanations": ["A deployment name picks a deployed model. The agent brings its own model, instructions and tools, so the code names the agent.", "Each agent in the project has a name. The code asks the project for a client bound to that agent, by its name.", "A key proves who is calling, yet it names no agent. An agent client also signs in with Entra ID, because a project can hold privileged resources.", "The region says where the computers stand. Every agent in the project shares it, so it can't pick one."]}, {"id": "news-tfidf", "objective": "D1.3.2", "scenario": "The Northgate Courier tags its archive of council stories. Plain word counts put council at the top of every story, so every story gets the same tag.", "question": "Which technique finds the words that set one story apart from the rest?", "options": ["Removing stop words", "Sentiment analysis", "Counting how often each word appears in the story", "TF-IDF"], "answer": 4, "explanations": ["Stop words are very common little words, such as the word the. Council isn't one of them, so it stays on top.", "Sentiment analysis says whether a story sounds positive or negative. It picks out no words.", "That's the plain count that put council on top in the first place. A word can be frequent and still say nothing about this story.", "TF-IDF scores a word high when it's frequent in this story and rare in the others. Council is in every story, so its score drops."]}, {"id": "water-alerts-speech", "objective": "D2.2.3", "scenario": "Silverbrook Water's app will read outage alerts aloud with the Azure Speech text-to-speech SDK.", "question": "Which two things does the app need to give Azure Speech? Choose two.", "options": ["The text to be spoken", "A microphone to record from", "A batch transcription job", "The voice to speak it in"], "answer": [1, 4], "explanations": ["Speech synthesis turns written text into spoken audio, so the text is its input.", "A microphone records speech for speech recognition. Here audio comes out, through a speaker or into a file.", "Batch transcription writes down many recorded files later. That turns audio into text, the opposite of this job.", "The service offers many voices, so the app names the one that should speak, such as a neural voice."]}, {"id": "theatre-ideas", "objective": "D1.3.1", "scenario": "Pellingham Playhouse is reviewing four ideas for AI.", "question": "Which two ideas are generative AI workloads? Choose two.", "options": ["Count the empty seats in a photo of the hall", "Draft a short description of each new show for the website", "Create a poster picture from a description of the play", "Find the language of each email from abroad"], "answer": [2, 3], "explanations": ["Counting seats in a photo is computer vision: it says what is in a picture and makes nothing new.", "Drafting a description makes new text from a request, which is generative AI.", "A poster made from a description is new content too, so generative AI makes pictures as well as text.", "Finding a language is text analysis. It reads the email and creates nothing."]}, {"id": "hotel-prompt-lines", "objective": "D2.1.1", "scenario": "A Larkspur Hotels developer sorts four lines for the guest assistant.", "question": "Which two lines belong in the system prompt? Choose two.", "options": ["Always answer in a friendly, brief tone", "What time is check-out on Sunday?", "Never share another guest's booking details", "Can I bring my dog to the room?"], "answer": [1, 3], "explanations": ["A rule about tone holds for every chat, so the builder sets it once in the system prompt.", "Check-out time is what one guest asks this time. That's a user prompt.", "A privacy rule must hold whatever a guest types, so it belongs in the system prompt too.", "A question about a dog is one guest's own question, which makes it a user prompt as well."]}, {"id": "theatre-rehearsal-video", "objective": "D2.4.3", "scenario": "Pellingham Playhouse records every rehearsal on video. For each recording, the director wants a summary, who spoke, and a list of the changes asked for, as fields.", "question": "Which approach fits best?", "options": ["Azure Speech speech to text on the sound", "Image classification of every frame", "Azure Content Understanding with a video analyzer and a schema of those fields", "Sora 2"], "answer": 3, "explanations": ["Speech to text gives the words that were spoken. The summary and the list of changes would still have to be made by hand.", "Image classification gives each frame one label. It hears nothing, so it can't list what the director asked for.", "Content Understanding turns a recording into fields. So a video analyzer with this schema returns the summary, the speakers and the changes as named values.", "Sora 2 makes new videos from a description. Here a video is read, and nothing new is made."]}, {"id": "water-next-token", "objective": "D1.2.1", "scenario": "A Silverbrook Water engineer types the start of a notice into a chat model: Water will be off on Monday because. The model finishes the sentence.", "question": "How does the model write the rest of the sentence?", "options": ["It looks the sentence up in a store of past notices", "It copies the closest sentence it saw during training", "It predicts a likely next token, adds it, and repeats until the answer ends", "It asks a search engine for the reason"], "answer": 3, "explanations": ["Nothing is looked up. The model writes from patterns it learned, which is why the same prompt can get different words.", "The model learned which words are likely to follow each other. It builds a new sentence from those patterns, token by token.", "A language model writes one token at a time. Each new token joins the text, and the next one is picked from the likely ones, until the model decides the answer is done.", "A chat model on its own has no search tool. With no tool, it answers from what it learned."]}, {"id": "warehouse-env-vars", "objective": "D2.1.3", "scenario": "A Quayline developer is writing a Python chat app. The endpoint, the key and the deployment name are typed straight into the code, and the code is about to be shared with the team.", "question": "Where should these values go instead?", "options": ["Into environment variables that the app reads when it starts", "Into the system prompt", "Into the user prompt of each request", "Into a comment at the top of the code"], "answer": 1, "explanations": ["An environment variable keeps a setting outside the code, and the program reads it when it starts. So the key stays off the shared code.", "The system prompt is text sent to the model. A key placed there travels with every question, and it still sits in the code.", "A user prompt is the question the model reads. Sending the key to the model exposes it, and it does nothing there.", "A comment is still part of the code, so the key would be shared along with it."]}, {"id": "bank-chat-logs", "objective": "D1.1.3", "scenario": "Ashcombe Bank saves its chat assistant's conversations to improve the service. The conversations hold customers' names and account numbers.", "question": "Which practice best supports privacy and security?", "options": ["Tell customers at the start that they're chatting with AI", "Test the assistant with customers of every age", "Hide names and account numbers before saving, and let only the team that needs them read the conversations", "Name a manager who answers for the assistant"], "answer": 3, "explanations": ["Telling customers about AI is transparency. Their account numbers would still be stored.", "Testing with every age group checks for fairness and inclusiveness. The data would still be stored as it is.", "Privacy and security keeps personal data to what is needed, shown only to those who need it. So redaction hides the details before they're stored, and access stays with the team.", "A manager who answers for the assistant is accountability. The account numbers would still be exposed."]}, {"id": "farm-vision-auth", "objective": "D2.3.3", "scenario": "Greenhollow's app sends leaf photos to a deployed vision-enabled model with the OpenAI Python library.", "question": "Which two ways can the app prove that it's allowed to call the model? Choose two.", "options": ["An API key of the Foundry resource", "A Microsoft Entra ID sign-in", "The model card", "The deployment type"], "answer": [1, 2], "explanations": ["An API key is a long text that only you and the service know, so a request that carries it is accepted.", "Entra ID knows who you are and what you may do. A model deployment accepts that sign-in in place of a key.", "A model card describes what a model is good at. It's a page in the catalog, and it proves nothing about the caller.", "The deployment type decides how a deployment handles requests and how you pay. It grants no access."]}, {"id": "news-diffusion", "objective": "D1.3.4", "scenario": "The Northgate Courier makes a cartoon of the town hall with an image generation model. A reader asks how the picture was made.", "question": "How does a diffusion model make a new picture?", "options": ["It finds the closest photo on the web and edits it", "It starts from random dots and cleans them up, step by step, until the picture fits the words", "It gives the prompt one label and returns a stock picture with that label", "It draws a box around each thing named in the prompt"], "answer": 2, "explanations": ["Nothing is fetched from the web. The picture is new, which is why it can show a scene that never happened.", "Diffusion starts from random dots and removes noise step by step. After each step it compares the picture with the prompt, until the two match.", "One label for a whole picture is image classification, which reads pictures and makes none.", "Boxes around things are object detection, which finds things in a picture that already exists."]}, {"id": "bank-long-answers", "objective": "D2.2.3", "scenario": "Ashcombe Bank's voice agent gives accurate answers about savings accounts. Each answer runs for a minute, and callers lose track.", "question": "What should the bank change first?", "options": ["Pick a different voice", "Increase the silence duration for turn detection", "Add instructions to answer in one or two short sentences, and to ask one question at a time", "Turn on interim responses"], "answer": 3, "explanations": ["A voice changes how the answer sounds. A long answer stays just as long in any voice.", "Silence duration decides when the caller has finished speaking. It changes when the agent starts, and the answer is still a minute long.", "Length and style are set by the agent's instructions. So asking for short replies and one question at a time makes an answer easy to follow by ear.", "An interim response covers a wait while the agent works. These answers arrive on time and then run long, so a filler only adds words."]}, {"id": "theatre-trailer-remix", "objective": "D2.3.2", "scenario": "Pellingham Playhouse made a short trailer with Sora 2. The director likes all of it, apart from the colour of the sky, and wants only that changed.", "question": "Which approach fits best?", "options": ["Remix the existing video with Sora 2", "Generate a new video from a fresh text prompt", "Send each frame to an image generation model", "Run the trailer through Content Understanding"], "answer": 1, "explanations": ["Sora 2 can remix a video, which makes a targeted edit to the clip. So the rest of the trailer stays as the director liked it.", "A new video from text starts again from nothing, so the parts the director liked could come out different.", "An image generation model makes still pictures from words. It doesn't edit a video clip.", "Content Understanding reads a video and returns fields. It changes nothing in the picture."]}, {"id": "water-rate-limit", "objective": "D1.2.3", "scenario": "At peak times, Silverbrook Water's chat app gets rate limit errors from its deployment. The deployment's tokens per minute limit can't be raised this month.", "question": "Which two changes in the app reduce these errors? Choose two.", "options": ["Raise the temperature", "Lower the max output tokens", "Add a longer system prompt", "Send fewer requests at the same time"], "answer": [2, 4], "explanations": ["Temperature changes how varied the answers are. Each request uses as many tokens as before.", "A higher max output tokens setting uses up more of the tokens per minute. So a lower cap means each reply takes less, and the limit is reached later.", "A longer system prompt is sent with every request, so each one uses more tokens. That makes the errors worse.", "Fewer requests at the same time spread the tokens over the minute, so fewer of them pass the limit and get refused."]}, {"id": "bank-invoice-labels", "objective": "D2.4.1", "scenario": "Ashcombe Bank reads supplier invoices with a Content Understanding schema that has an invoice number field. Some suppliers print Invoice No., some print Reference, and one prints the number with no label at all.", "question": "What will the analyzer do with the invoice number field?", "options": ["Fill it only where the label says invoice number exactly", "Map each of these numbers to it, because the schema is applied by meaning", "Ask for a separate analyzer for each supplier", "Return the text of each invoice with no fields"], "answer": 2, "explanations": ["Exact label matching is how a fixed template works. Content Understanding looks for what a value means.", "A schema is applied by meaning, so a field is found even when its label differs or is missing. Each supplier's number lands in the same field.", "One analyzer applies the same schema to every invoice, which is the point of having a schema.", "Text with no fields is what plain optical character recognition gives. The schema asks for the field."]}, {"id": "uni-save-agent", "objective": "D2.1.4", "scenario": "A Hartwell developer has a deployed model in the playground, with instructions and a web search tool that work well. Several apps should use this setup without each one sending its own system prompt.", "question": "What should the developer do in the playground?", "options": ["Start a new chat", "Lower the temperature", "Raise the tokens per minute limit", "Save the setup as an agent"], "answer": 4, "explanations": ["A new chat only clears the conversation history. The setup still lives in the playground alone.", "Temperature sets how varied the answers are. It packages nothing for other apps.", "Tokens per minute is how much work the deployment may handle. It changes capacity, and each app would still need the instructions.", "Saving as an agent keeps the model, its instructions and its tools together under one name. Apps then call the agent, so none of them sends its own system prompt."]}, {"id": "water-language-client", "objective": "D2.2.1", "scenario": "A Silverbrook Water developer uses the Azure Language SDK to detect the language of customer emails, with key authentication.", "question": "Which two values does the app need to create the client? Choose two.", "options": ["The endpoint of the Foundry resource", "The model's deployment name", "A key of the resource", "The name of an agent"], "answer": [1, 3], "explanations": ["The endpoint is the web address where Azure Language waits for requests, so the client needs it first.", "Azure Language is a ready-made service, and the app deploys no model for it. A deployment name has nothing to point at here.", "With key authentication, the key proves that the request is the app's. So the client is made from the endpoint and the key.", "An agent's name picks an agent in a project. The SDK talks to the language service directly."]}, {"id": "warehouse-sample-code", "objective": "D2.3.3", "scenario": "A Quayline developer has tested photo questions with a vision-enabled model in the playground, and now wants Python code that does the same.", "question": "Where is the quickest place to start?", "options": ["The model's code tab in the playground, set to Python", "The resource group in the Azure portal", "The model card's benchmark scores", "The Azure Speech playground"], "answer": 1, "explanations": ["The playground offers sample code for the deployed model, in the language you pick. The developer then adds the image to the input, next to the text.", "A resource group holds the Azure resources that belong together. It lists them, and it offers no code.", "Benchmark scores compare models on standard tests. They help to pick a model, and they write no code.", "The Azure Speech playground is for speech. A photo question goes to the vision-enabled model."]}, {"id": "uni-certificate-fields", "objective": "D2.4.4", "scenario": "Hartwell University's app sends scanned school certificates to a Content Understanding analyzer. The app prints the text part of the result and sees every line, but the applicant's name isn't there as a named value.", "question": "Which part of the result should the app read instead?", "options": ["The text part again, line by line", "The analyzer ID", "The fields", "The endpoint"], "answer": 3, "explanations": ["Reading the text again only gives the same lines. Which line holds the name is exactly what the fields answer.", "The analyzer ID only says which analyzer ran.", "Each content item in the result holds its text and its fields. The fields hold the named values of the schema, each with a confidence score.", "The endpoint is the web address that the request went to. It holds no results."]}]}</script>
+<script type="application/json" id="objectives">{"D1": "Identify AI concepts and capabilities", "D1.1": "Describe principles of responsible AI", "D1.1.1": "Describe considerations for fairness in an AI solution", "D1.1.2": "Describe considerations for reliability and safety in an AI solution", "D1.1.3": "Describe considerations for privacy and security in an AI solution", "D1.1.4": "Describe considerations for inclusiveness in an AI solution", "D1.1.5": "Describe considerations for transparency in an AI solution", "D1.1.6": "Describe considerations for accountability in an AI solution", "D1.2": "Identify AI model components and configurations", "D1.2.1": "Describe how generative AI models work", "D1.2.2": "Identify an appropriate AI model, based on capabilities", "D1.2.3": "Identify appropriate model deployment options and configuration parameters", "D1.3": "Identify AI workloads", "D1.3.1": "Identify scenarios for common AI workloads, including generative and agentic AI, text analysis, speech, computer vision, and information extraction", "D1.3.2": "Describe common text analysis techniques, including keyword extraction, entity detection, sentiment analysis, and summarization", "D1.3.3": "Identify features and capabilities of speech recognition and speech synthesis", "D1.3.4": "Identify features and capabilities of computer vision and image-generation models", "D1.3.5": "Identify techniques to extract information from text, images, audio, and videos", "D2": "Implement AI solutions by using Microsoft Foundry", "D2.1": "Implement generative AI apps and agents by using Foundry", "D2.1.1": "Create effective system and user prompts for generative AI models", "D2.1.2": "Deploy a model and interact with it in the Foundry portal", "D2.1.3": "Create a lightweight chat client application by using the Foundry SDK", "D2.1.4": "Create and test a single-agent solution in the Foundry portal", "D2.1.5": "Create a lightweight client application for an agent", "D2.2": "Implement AI solutions for text and speech by using Foundry", "D2.2.1": "Build a lightweight application that includes text analysis", "D2.2.2": "Respond to spoken prompts by using a deployed multimodal model", "D2.2.3": "Build a lightweight application by using Azure Speech in Foundry Tools", "D2.3": "Implement AI solutions with computer vision and image-generation capabilities by using Foundry", "D2.3.1": "Interpret visual input in prompts by using a deployed multimodal model", "D2.3.2": "Create new visual outputs by using generative models", "D2.3.3": "Build a lightweight application that includes vision capabilities", "D2.4": "Implement information extraction solutions by using Foundry", "D2.4.1": "Extract information from documents and forms by using Azure Content Understanding in Foundry Tools", "D2.4.2": "Extract information from images by using Content Understanding", "D2.4.3": "Extract information from audio and video by using Content Understanding", "D2.4.4": "Build a lightweight application with information extraction capabilities by using Content Understanding"}</script>
+<script>
+(function () {
+  'use strict';
+  var LET = 'ABCDEFGH';
+  function readJson(id) {
+    try { return JSON.parse(document.getElementById(id).textContent); } catch (e) { return null; }
+  }
+  var bank = readJson('bank');
+  var names = readJson('objectives') || {};
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function show(id) { ['startView', 'qView', 'resultView'].forEach(function (v) { $(v).classList.toggle('hidden', v !== id); }); window.scrollTo(0, 0); }
+  function fmt(s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+  function minutesWord(m) { return m === 1 ? '1 minute' : m + ' minutes'; }
+
+  // theme: a per-viewer convenience only
+  (function () {
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem('practice-exam-theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    $('themeBtn').addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
+        : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('practice-exam-theme', next); } catch (e) {}
+    });
+  })();
+
+  if (!bank || !bank.questions || !bank.questions.length) {
+    $('noBank').classList.remove('hidden');
+    $('startBtn').disabled = true;
+    return;
+  }
+
+  var Q = bank.questions, N = Q.length;
+  var SEC = Number(bank.seconds_per_question) ||
+    (bank.minutes && bank.questions_in_exam ? Math.round(bank.minutes * 60 / bank.questions_in_exam) : 60);
+  var TOTAL = SEC * N;
+  var title = (bank.title || 'Practice exam');
+  document.title = title + (bank.exam ? ' · ' + bank.exam : '');
+  $('examName').textContent = bank.exam || '';
+  $('startTitle').textContent = title;
+  $('startLine').textContent = N + ' questions. ' + (bank.exam ? bank.exam + '. ' : '') +
+    'Each question shows its scenario, the question and its options; some ask you to choose two.';
+  $('modePracticeText').textContent = 'A clock gives you ' + (SEC % 60 === 0 ? minutesWord(SEC / 60) : SEC + ' seconds') +
+    ' for each question. Then the answer is shown and every option is explained, the right one and each wrong one.';
+  $('modeExamText').textContent = 'One clock for all ' + N + ' questions: ' + minutesWord(Math.round(TOTAL / 60)) +
+    '. Move freely between questions and mark any for review. Answers and explanations come at the end.';
+
+  function rightOf(q) { return (Array.isArray(q.answer) ? q.answer : [q.answer]).map(Number).sort(); }
+  function need(q) { return rightOf(q).length; }
+  function isRight(q, chosen) {
+    var r = rightOf(q), c = (chosen || []).slice().sort();
+    return r.length === c.length && r.every(function (x, i) { return x === c[i]; });
+  }
+  function domainOf(code) { return String(code).split('.')[0]; }
+  function nameOf(code) { return names[code] || ''; }
+
+  var S = null, tick = null;
+
+  // ------------------------------------------------------------------ start
+  document.querySelectorAll('input[name="mode"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      $('modePracticeLbl').classList.toggle('on', $('modePracticeLbl').querySelector('input').checked);
+      $('modeExamLbl').classList.toggle('on', $('modeExamLbl').querySelector('input').checked);
+    });
+  });
+  $('startBtn').addEventListener('click', function () {
+    var mode = document.querySelector('input[name="mode"]:checked').value;
+    S = { mode: mode, i: 0, chosen: Q.map(function () { return []; }), revealed: Q.map(function () { return false; }),
+          timedOut: Q.map(function () { return false; }), flags: Q.map(function () { return false; }),
+          left: mode === 'exam' ? TOTAL : SEC, paused: false, done: false };
+    show('qView');
+    render();
+    startClock();
+  });
+
+  // ------------------------------------------------------------------ clock
+  function startClock() {
+    stopClock();
+    var last = Date.now();
+    tick = setInterval(function () {
+      var now = Date.now(), dt = (now - last) / 1000; last = now;
+      if (S.paused || S.done) return;
+      if (S.mode === 'practice' && S.revealed[S.i]) return;
+      S.left -= dt;
+      drawClock();
+      if (S.left <= 0) {
+        S.left = 0;
+        if (S.mode === 'practice') { S.timedOut[S.i] = true; reveal(); }
+        else finish();
+      }
+    }, 250);
+    drawClock();
+  }
+  function stopClock() { if (tick) clearInterval(tick); tick = null; }
+  var spoken = {};
+  function drawClock() {
+    var full = S.mode === 'exam' ? TOTAL : SEC;
+    $('digits').textContent = fmt(S.left);
+    var low = S.left <= (S.mode === 'exam' ? 300 : 10);
+    $('clock').classList.toggle('low', low);
+    $('bar').classList.toggle('low', low);
+    $('barFill').style.width = Math.max(0, Math.min(100, S.left / full * 100)) + '%';
+    $('clockLabel').textContent = 'Time left';
+    var s = Math.ceil(S.left), key = S.mode + S.i + ':' + s;
+    var marks = S.mode === 'exam' ? [600, 300, 60] : [30, 10];
+    if (marks.indexOf(s) >= 0 && !spoken[key]) { spoken[key] = 1; $('announce').textContent = fmt(s) + ' left'; }
+  }
+  $('pauseBtn').addEventListener('click', function () {
+    S.paused = !S.paused;
+    $('pauseBtn').textContent = S.paused ? 'Resume' : 'Pause';
+    $('opts').querySelectorAll('.opt').forEach(function (b) { if (!S.revealed[S.i]) b.disabled = S.paused; });
+  });
+
+  // ------------------------------------------------------------------ one question
+  function render() {
+    var q = Q[S.i], exam = S.mode === 'exam', shown = S.revealed[S.i], multi = need(q) > 1;
+    $('kicker').textContent = 'Question ' + (S.i + 1) + ' of ' + N;
+    $('scenario').textContent = q.scenario || '';
+    $('scenario').classList.toggle('hidden', !q.scenario);
+    $('question').textContent = q.question;
+    $('hint').textContent = multi ? 'Choose two options.' : 'Choose one option.';
+    $('pauseBtn').classList.toggle('hidden', exam || shown);
+    $('pauseBtn').textContent = S.paused ? 'Resume' : 'Pause';
+    $('prevBtn').classList.toggle('hidden', !exam);
+    $('prevBtn').disabled = S.i === 0;
+    $('flagBtn').classList.toggle('hidden', !exam);
+    $('flagBtn').setAttribute('aria-pressed', S.flags[S.i] ? 'true' : 'false');
+    $('flagBtn').textContent = S.flags[S.i] ? 'Marked for review' : 'Mark for review';
+    $('finishBtn').classList.toggle('hidden', !exam);
+    $('navGrid').classList.toggle('hidden', !exam);
+    var box = $('opts'); box.innerHTML = '';
+    box.setAttribute('role', multi ? 'group' : 'radiogroup');
+    box.setAttribute('aria-label', 'Options');
+    var right = rightOf(q), chosen = S.chosen[S.i];
+    q.options.forEach(function (text, k) {
+      var n = k + 1, on = chosen.indexOf(n) >= 0;
+      var b = el('button', { type: 'button', class: 'opt' + (multi ? ' multi' : ''), role: multi ? 'checkbox' : 'radio',
+                             'aria-checked': on ? 'true' : 'false', 'data-n': String(n) });
+      b.appendChild(el('span', { class: 'letter', 'aria-hidden': 'true' }, LET[k]));
+      var body = el('span');
+      body.appendChild(el('span', { class: 'sr' }, 'Option ' + LET[k] + ': '));
+      body.appendChild(document.createTextNode(text));
+      b.appendChild(body);
+      if (shown) {
+        b.disabled = true;
+        var isR = right.indexOf(n) >= 0;
+        if (isR) b.classList.add('right'); else if (on) b.classList.add('wrong');
+        var why = el('span', { class: 'why' });
+        why.appendChild(el('span', { class: 'tag' }, isR ? (on ? 'Right answer: your choice' : 'Right answer')
+                                                          : (on ? 'Your choice' : 'Why not')));
+        why.appendChild(document.createTextNode((q.explanations || [])[k] || ''));
+        b.appendChild(why);
+      } else {
+        b.disabled = !!(S.paused && !exam);
+        b.addEventListener('click', function () { choose(n); });
+      }
+      box.appendChild(b);
+    });
+    // verdict, objective
+    var v = $('verdict'), o = $('objective');
+    if (shown) {
+      var ok = isRight(q, chosen);
+      v.className = 'verdict ' + (ok ? 'good' : 'bad');
+      v.textContent = ok ? 'Right.' : (S.timedOut[S.i] && !chosen.length ? 'Time is up. The right answer is marked in green.'
+                                       : 'Not this time. The right answer is marked in green.');
+      o.textContent = 'Objective ' + q.objective + (nameOf(q.objective) ? ': ' + nameOf(q.objective) : '');
+      o.classList.remove('hidden');
+    } else { v.className = 'verdict hidden'; o.classList.add('hidden'); }
+    // main button
+    var mb = $('mainBtn');
+    if (exam) {
+      mb.textContent = S.i === N - 1 ? 'Review and finish' : 'Next';
+      mb.disabled = false;
+    } else if (shown) {
+      mb.textContent = S.i === N - 1 ? 'See my result' : 'Next question';
+      mb.disabled = false;
+    } else {
+      mb.textContent = 'Check answer';
+      mb.disabled = chosen.length !== need(q);
+    }
+    if (exam) drawNav();
+    if (!exam) drawClock();
+  }
+  function choose(n) {
+    if (S.revealed[S.i] || (S.paused && S.mode === 'practice')) return;
+    var q = Q[S.i], c = S.chosen[S.i], at = c.indexOf(n);
+    if (need(q) === 1) S.chosen[S.i] = [n];
+    else if (at >= 0) c.splice(at, 1);
+    else { c.push(n); if (c.length > need(q)) c.shift(); }
+    render();
+    var again = $('opts').querySelector('[data-n="' + n + '"]'); if (again) again.focus();
+  }
+  function reveal() {
+    S.revealed[S.i] = true;
+    render();
+    $('announce').textContent = $('verdict').textContent;
+  }
+  function nextPractice() {
+    if (S.i === N - 1) { finish(); return; }
+    S.i += 1; S.left = SEC; S.paused = false;
+    render();
+  }
+  $('mainBtn').addEventListener('click', function () {
+    if (S.mode === 'exam') {
+      if (S.i === N - 1) { askFinish(); return; }
+      S.i += 1; render(); return;
+    }
+    if (!S.revealed[S.i]) { if (S.chosen[S.i].length === need(Q[S.i])) reveal(); }
+    else nextPractice();
+  });
+  $('prevBtn').addEventListener('click', function () { if (S.i > 0) { S.i -= 1; render(); } });
+  $('flagBtn').addEventListener('click', function () { S.flags[S.i] = !S.flags[S.i]; render(); });
+  $('finishBtn').addEventListener('click', askFinish);
+  function askFinish() {
+    var open = S.chosen.filter(function (c, k) { return c.length !== need(Q[k]); }).length;
+    var flagged = S.flags.filter(Boolean).length;
+    var msg = 'Finish the exam now?' + (open ? '\n' + open + ' question(s) are not answered.' : '') +
+      (flagged ? '\n' + flagged + ' question(s) are marked for review.' : '');
+    if (window.confirm(msg)) finish();
+  }
+  function drawNav() {
+    var g = $('navGrid'); g.innerHTML = '';
+    Q.forEach(function (q, k) {
+      var b = el('button', { type: 'button', class: 'navq' + (S.chosen[k].length === need(q) ? ' done' : '') +
+                             (S.flags[k] ? ' flag' : '') + (k === S.i ? ' here' : ''),
+                             'aria-label': 'Question ' + (k + 1) + (S.chosen[k].length === need(q) ? ', answered' : ', not answered') +
+                             (S.flags[k] ? ', marked for review' : '') }, String(k + 1));
+      if (k === S.i) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () { S.i = k; render(); });
+      g.appendChild(b);
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if ($('qView').classList.contains('hidden') || e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key.toUpperCase(), idx = LET.indexOf(k);
+    if (idx >= 0 && idx < Q[S.i].options.length && k.length === 1) { e.preventDefault(); choose(idx + 1); return; }
+    if (e.key === 'Enter' && document.activeElement && document.activeElement.classList &&
+        (document.activeElement.classList.contains('opt') || document.activeElement === document.body)) {
+      e.preventDefault(); if (!$('mainBtn').disabled) $('mainBtn').click();
+    }
+  });
+
+  // ------------------------------------------------------------------ result
+  function finish() {
+    S.done = true; stopClock();
+    var right = 0, dom = {}, obj = {};
+    Q.forEach(function (q, k) {
+      var ok = isRight(q, S.chosen[k]); if (ok) right += 1;
+      var d = domainOf(q.objective);
+      dom[d] = dom[d] || { right: 0, all: 0 }; dom[d].all += 1; if (ok) dom[d].right += 1;
+      obj[q.objective] = obj[q.objective] || { miss: 0, all: 0 }; obj[q.objective].all += 1; if (!ok) obj[q.objective].miss += 1;
+    });
+    $('scoreBig').textContent = right + ' of ' + N;
+    $('scoreLine').textContent = Math.round(right * 100 / N) + '% right' +
+      (S.mode === 'exam' ? ', in the whole-exam mode.' : ', one question at a time.');
+    $('scoreNote').textContent = 'The real exam needs a score of 700 or more to pass. This page counts right answers, so read the count as a guide to what to study.';
+    var tb = $('domainTable').querySelector('tbody'); tb.innerHTML = '';
+    Object.keys(dom).sort().forEach(function (d) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, d + (nameOf(d) ? ': ' + nameOf(d) : '')));
+      tr.appendChild(el('td', { class: 'n' }, dom[d].right + ' of ' + dom[d].all));
+      tb.appendChild(tr);
+    });
+    var st = $('studyTable').querySelector('tbody'); st.innerHTML = '';
+    var missed = Object.keys(obj).filter(function (c) { return obj[c].miss > 0; }).sort(function (a, b) {
+      return a.localeCompare(b, 'en', { numeric: true });
+    });
+    $('studyIntro').textContent = missed.length
+      ? 'Each objective below had at least one question you missed. Go back to the lessons that teach it, then read the explanations further down.'
+      : 'You missed no objective. Read the explanations below once more: the reasons are what the real exam tests.';
+    $('studyTable').classList.toggle('hidden', !missed.length);
+    missed.forEach(function (c) {
+      var tr = el('tr');
+      tr.appendChild(el('td', { class: 'n' }, c));
+      tr.appendChild(el('td', null, nameOf(c)));
+      tr.appendChild(el('td', { class: 'n' }, obj[c].miss + ' of ' + obj[c].all));
+      st.appendChild(tr);
+    });
+    drawReview();
+    show('resultView');
+  }
+  function drawReview() {
+    var only = $('onlyMissed').checked, box = $('review'); box.innerHTML = '';
+    Q.forEach(function (q, k) {
+      var ok = isRight(q, S.chosen[k]);
+      if (only && ok) return;
+      var d = el('details', { class: 'rev' });
+      var s = el('summary');
+      s.appendChild(el('span', { class: 'pill ' + (ok ? 'good' : 'bad') }, ok ? 'Right' : (S.chosen[k].length ? 'Missed' : 'Not answered')));
+      s.appendChild(el('span', null, (k + 1) + '. ' + q.question));
+      d.appendChild(s);
+      var body = el('div', { class: 'body' });
+      if (q.scenario) body.appendChild(el('p', { class: 'scenario' }, q.scenario));
+      body.appendChild(el('p', { class: 'objective', style: 'margin:0 0 10px' }, 'Objective ' + q.objective + (nameOf(q.objective) ? ': ' + nameOf(q.objective) : '')));
+      var list = el('div', { class: 'opts' });
+      var right = rightOf(q);
+      q.options.forEach(function (text, j) {
+        var n = j + 1, isR = right.indexOf(n) >= 0, on = S.chosen[k].indexOf(n) >= 0;
+        var b = el('div', { class: 'opt' + (isR ? ' right' : on ? ' wrong' : '') });
+        b.appendChild(el('span', { class: 'letter', 'aria-hidden': 'true' }, LET[j]));
+        var t = el('span'); t.appendChild(el('span', { class: 'sr' }, 'Option ' + LET[j] + ': '));
+        t.appendChild(document.createTextNode(text)); b.appendChild(t);
+        var why = el('span', { class: 'why' });
+        why.appendChild(el('span', { class: 'tag' }, isR ? (on ? 'Right answer: your choice' : 'Right answer') : (on ? 'Your choice' : 'Why not')));
+        why.appendChild(document.createTextNode((q.explanations || [])[j] || ''));
+        b.appendChild(why);
+        list.appendChild(b);
+      });
+      body.appendChild(list);
+      d.appendChild(body);
+      box.appendChild(d);
+    });
+  }
+  $('onlyMissed').addEventListener('change', drawReview);
+  $('againBtn').addEventListener('click', function () { show('startView'); });
+  $('printBtn').addEventListener('click', function () {
+    document.querySelectorAll('details.rev').forEach(function (d) { d.open = true; });
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>
