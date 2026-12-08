@@ -1,0 +1,32 @@
+Descriptions to draw (Juniper Air's baggage desk; all people and bags are made up)
+
+Each block is one bag, described in words the way travelers write to the desk. Put one block
+into sam-bag-for-tom.txt (or into the image playground's prompt box), draw it, and draw it
+again. Whatever comes back is a new picture made from the words: it is never the traveler's
+own bag, and it is always marked as a drawing made by AI.
+
+1. Sam's bag, in the words written for Tom
+Hard-shell suitcase, dark blue, medium size
+Four black wheels at the base
+Yellow ribbon tied to the top handle
+Green circular sticker with white tree symbol on front
+Horizontal ridges across the body
+Scuff marks on the lower right corner
+Black zipper running around the edge
+No visible brand or logo
+
+2. Sam's bag, in his own message
+A navy hard-shell suitcase with a yellow ribbon on the handle, a scuff on the front corner
+and a round green sticker of a pine tree.
+
+3. Camille's bag (her message is in French: "mon sac de voyage violet")
+A purple travel bag
+
+4. Dale's bag
+A golf bag with clubs in it
+
+5. Hannah's bag
+A navy backpack
+
+Try this: draw description 3 twice. Then add one detail at a time (soft or hard, wheels or
+none, a strap, a colour on the handles) and see how many bags still fit the words.
