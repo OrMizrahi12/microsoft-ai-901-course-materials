@@ -1,0 +1,40 @@
+{
+  "description": "Juniper Air bag tag: the values the desk needs from a tag photo",
+  "baseAnalyzerId": "prebuilt-document",
+  "models": {"completion": "gpt-4.1"},
+  "config": {
+    "returnDetails": true,
+    "estimateFieldSourceAndConfidence": true
+  },
+  "fieldSchema": {
+    "name": "BagTag",
+    "fields": {
+      "tagNumber": {
+        "type": "string",
+        "method": "extract",
+        "description": "Tag number in large type: two letters, four digits (JA 0000)"
+      },
+      "airline": {
+        "type": "string",
+        "method": "extract",
+        "description": "The airline named on the tag"
+      },
+      "flight": {
+        "type": "string",
+        "method": "extract",
+        "description": "The flight number on the tag"
+      },
+      "destination": {
+        "type": "string",
+        "method": "extract",
+        "description": "The destination city printed on the tag"
+      },
+      "tagCondition": {
+        "type": "string",
+        "method": "classify",
+        "description": "Can every character of the tag number be read clearly?",
+        "enum": ["clear", "damaged"]
+      }
+    }
+  }
+}

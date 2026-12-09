@@ -1,0 +1,6 @@
+      "tagCondition": {
+        "type": "string",
+        "method": "classify",
+        "description": "Can every character of the tag number be read clearly?",
+        "enum": ["clear", "damaged"]
+      }
