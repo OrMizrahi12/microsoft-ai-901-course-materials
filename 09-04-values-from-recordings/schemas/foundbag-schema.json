@@ -1,0 +1,20 @@
+{
+  "description": "Juniper Air found bag: what Tom needs to match it on the shelf",
+  "baseAnalyzerId": "prebuilt-video",
+  "models": {"completion": "gpt-4.1"},
+  "fieldSchema": {
+    "name": "FoundBag",
+    "fields": {
+      "bagType": {"type": "string", "method": "generate",
+                  "description": "The kind of bag: suitcase, backpack, golf bag"},
+      "color": {"type": "string", "method": "generate",
+                "description": "The bag's main color"},
+      "marks": {"type": "string", "method": "generate",
+                "description": "Ribbons, stickers or scuffs that tell this bag apart"},
+      "tagText": {"type": "string", "method": "generate",
+                  "description": "The tag number, as much of it as is said"},
+      "shelf": {"type": "string", "method": "generate",
+                "description": "The shelf number the bag is on"}
+    }
+  }
+}

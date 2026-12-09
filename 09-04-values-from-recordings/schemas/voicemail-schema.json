@@ -1,0 +1,21 @@
+{
+  "description": "Juniper Air voicemail: the values the desk needs from a call",
+  "baseAnalyzerId": "prebuilt-audio",
+  "models": {"completion": "gpt-4.1"},
+  "fieldSchema": {
+    "name": "Voicemail",
+    "fields": {
+      "caller": {"type": "string", "method": "generate",
+                 "description": "The caller's full name, as they say it"},
+      "tagNumber": {"type": "string", "method": "generate",
+                    "description": "The bag tag number they say, like JA 0000"},
+      "callbackNumber": {"type": "string", "method": "generate",
+                         "description": "The number to call back, if one is said"},
+      "medicine": {"type": "boolean", "method": "generate",
+                   "description": "Do they say a medicine is in the bag?"},
+      "mood": {"type": "string", "method": "classify",
+               "description": "How the caller sounds",
+               "enum": ["calm", "worried", "angry"]}
+    }
+  }
+}
