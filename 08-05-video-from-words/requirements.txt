@@ -1,0 +1,5 @@
+# Nothing new is installed in lesson 08-05: all three are in .venv since lessons 04-04 and 04-06
+# (requests comes with azure-core, which azure-identity installs).
+python-dotenv
+azure-identity
+requests
